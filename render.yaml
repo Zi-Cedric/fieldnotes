@@ -1,0 +1,17 @@
+# Render Blueprint — alternative deploy path for the Fieldnotes service.
+# Dashboard: New + → Blueprint → connect the repo containing this file.
+# UUID is sync:false — Render prompts for the value at blueprint creation and
+# never stores it in git. Generate one locally (uuidgen) and keep it in the
+# fleet records, not in this file.
+services:
+  - type: web
+    name: fieldnotes
+    plan: free
+    region: ohio
+    env: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: UUID
+        sync: false
+      - key: WS_PATH
+        value: /assets/journal-sync
